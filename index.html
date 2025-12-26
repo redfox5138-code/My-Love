@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just One Question ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,255,255,0.2);
+    position: relative;
+    width: 320px;
+}
+
+h1 {
+    color: #fff;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yes {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    box-shadow: 0 0 20px rgba(255,75,43,0.8);
+}
+
+#no {
+    position: fixed;
+    background: #eee;
+    color: #333;
+}
+
+.heart {
+    position: fixed;
+    font-size: 26px;
+    animation: rise 4s linear infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-900px) scale(1.6); opacity: 0; }
+}
+
+.luxury {
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 25px #ff4b2b; }
+    to { box-shadow: 0 0 60px #ff9a9e; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Do you love me? 💖</h1>
+    <button id="yes">Yes 😍</button>
+</div>
+
+<button id="no">No 🙄</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const card = document.getElementById("card");
+
+// initial position
+moveNo();
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// move on hover, click & touch
+["mouseover", "click", "touchstart"].forEach(evt => {
+    noBtn.addEventListener(evt, moveNo);
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    card.classList.add("luxury");
+    card.innerHTML = `
+        <h1>✨ I knew it ✨</h1>
+        <p style="color:white;font-size:18px">
+            You just unlocked my heart 💎<br>
+            Thank you for choosing love 💖
+        </p>
+    `;
+    createHearts();
+});
+
+function createHearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = ["💖","💘","💝","❤️","💕"][Math.floor(Math.random()*5)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.bottom = "0";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
